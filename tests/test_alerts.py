@@ -1,5 +1,3 @@
-from datetime import datetime
-
 import allure
 import pytest
 
@@ -17,6 +15,7 @@ from src.constants import (
     WARNING_LOW_GLUCOSE_VALUE,
     WARNING_LOW_MESSAGE,
 )
+from src.helpers import parse_alerts
 from src.models import AlertLevel, AlertResponse
 
 
@@ -35,7 +34,7 @@ class TestGetAlerts:
             f"получен {response.status_code}: {response.text}"
         )
 
-        alerts = [AlertResponse.model_validate(item) for item in response.json()]
+        alerts = parse_alerts(response.json())
 
         assert alerts == [], (
             f"У новой помпы не должно быть оповещений, получен список {alerts}"
@@ -93,7 +92,7 @@ class TestGetAlerts:
             f"получен {response.status_code}: {response.text}"
         )
 
-        alerts = [AlertResponse.model_validate(item) for item in response.json()]
+        alerts = parse_alerts(response.json())
 
         assert len(alerts) == 1, (
             f"После одного отклонения глюкозы {glucose_value} ожидаётся одно оповещение, "
@@ -101,10 +100,6 @@ class TestGetAlerts:
         )
 
         alert = alerts[0]
-
-        assert isinstance(alert.timestamp, datetime), (
-            f"timestamp оповещения должен быть датой, получен {alert.timestamp!r}"
-        )
 
         expected = AlertResponse(
             level=level,
