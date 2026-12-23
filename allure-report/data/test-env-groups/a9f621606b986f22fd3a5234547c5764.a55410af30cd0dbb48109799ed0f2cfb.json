@@ -1,0 +1,1 @@
+{"id":"a9f621606b986f22fd3a5234547c5764.a55410af30cd0dbb48109799ed0f2cfb","fullName":"tests.test_delete_alert.TestDeleteAlert#test_delete_alert_with_invalid_body_returns_422","name":"DELETE /alerts с некорректным телом возвращает 422","status":"passed","testResultsByEnv":{"default":"9fc901a1824dd136837a90c3571544e7"}}

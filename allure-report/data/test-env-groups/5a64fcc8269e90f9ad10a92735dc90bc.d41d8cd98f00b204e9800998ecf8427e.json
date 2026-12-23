@@ -1,0 +1,1 @@
+{"id":"5a64fcc8269e90f9ad10a92735dc90bc.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_delete_alerts_all.TestDeleteAllAlerts#test_delete_all_alerts_clears_alerts_and_counter","name":"DELETE /alerts/all очищает оповещения и обнуляет alerts_count","status":"passed","testResultsByEnv":{"default":"fd7655c8cb04fd776656133206d2bc9c"}}

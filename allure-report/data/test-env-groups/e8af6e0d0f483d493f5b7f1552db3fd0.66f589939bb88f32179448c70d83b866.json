@@ -1,0 +1,1 @@
+{"id":"e8af6e0d0f483d493f5b7f1552db3fd0.66f589939bb88f32179448c70d83b866","fullName":"tests.test_alerts.TestGetAlerts#test_get_alerts_with_invalid_pump_id_returns_404","name":"GET /alerts с некорректным pump_id возвращает 404","status":"passed","testResultsByEnv":{"default":"8a898b380c22978f6caf9d35c0a0b02e"}}

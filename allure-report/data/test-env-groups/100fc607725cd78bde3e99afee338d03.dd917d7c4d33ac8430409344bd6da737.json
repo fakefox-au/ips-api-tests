@@ -1,0 +1,1 @@
+{"id":"100fc607725cd78bde3e99afee338d03.dd917d7c4d33ac8430409344bd6da737","fullName":"tests.test_delete_alert.TestDeleteAlert#test_delete_alert_with_valid_body_returns_200","name":"DELETE /alerts с валидным телом удаляет оповещение","status":"failed","testResultsByEnv":{"default":"fd812e846efb80db7aeb23bb18f2a5c9"}}

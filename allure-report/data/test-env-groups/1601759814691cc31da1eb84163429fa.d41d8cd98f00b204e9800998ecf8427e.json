@@ -1,0 +1,1 @@
+{"id":"1601759814691cc31da1eb84163429fa.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_block_reset.TestBlockReset#test_block_reset_on_new_pump_returns_403","name":"POST /block/reset на новой помпе возвращает 403","status":"passed","testResultsByEnv":{"default":"3c971793706f67999569854347908ef2"}}
