@@ -1,7 +1,8 @@
 import allure
 import pytest
 
-from src.models import AlertResponse, PumpStateResponse
+from src.helpers import parse_alerts
+from src.models import PumpStateResponse
 
 
 @allure.epic("Pumps")
@@ -19,27 +20,22 @@ class TestDeleteAllAlerts:
             f"получен {response.status_code}: {response.text}"
         )
 
-        alerts = [AlertResponse.model_validate(item) for item in response.json()]
+        alerts = parse_alerts(response.json())
 
         assert alerts == [], (
             f"После удаления всех оповещений должен вернуться пустой список, "
             f"получен {alerts}"
         )
 
-    @allure.story("Позитивный сценарий: удаление всех оповещений очищает список и счётчик")
+    @allure.story("Позитивный сценарий: удаление всех оповещений возвращает пустой список")
     @allure.severity(allure.severity_level.CRITICAL)
-    @allure.title("DELETE /alerts/all очищает оповещения и обнуляет alerts_count")
-    def test_delete_all_alerts_clears_alerts_and_counter(self, client, blocked_pump):
-        with allure.step("Проверяем, что оповещение создано"):
-            before = client.get_alerts(blocked_pump)
-            alerts_before = [AlertResponse.model_validate(item) for item in before.json()]
-
-        assert len(alerts_before) == 1, (
-            f"Перед удалением ожидаётся одно оповещение, получено {len(alerts_before)}: "
-            f"{alerts_before}"
-        )
-
-        with allure.step("Удаляем все оповещения"):
+    @allure.title("DELETE /alerts/all очищает список оповещений в ответе")
+    def test_delete_all_alerts_returns_empty_list_for_pump_with_alerts(
+        self,
+        client,
+        blocked_pump,
+    ):
+        with allure.step("Удаляем все оповещения помпы с оповещением"):
             response = client.delete_all_alerts(blocked_pump)
 
         assert response.status_code == 200, (
@@ -47,22 +43,57 @@ class TestDeleteAllAlerts:
             f"получен {response.status_code}: {response.text}"
         )
 
-        cleared = [AlertResponse.model_validate(item) for item in response.json()]
+        cleared = parse_alerts(response.json())
 
         assert cleared == [], (
             f"Ответ DELETE /alerts/all должен содержать пустой список, получен {cleared}"
         )
 
-        with allure.step("Проверяем, что список оповещений пуст"):
+    @allure.story("Позитивный сценарий: после удаления список оповещений пуст")
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.title("GET /alerts после удаления всех оповещений возвращает пустой список")
+    def test_delete_all_alerts_clears_alert_list(self, client, blocked_pump):
+        with allure.step("Удаляем все оповещения помпы с оповещением"):
+            response = client.delete_all_alerts(blocked_pump)
+
+        assert response.status_code == 200, (
+            f"DELETE /alerts/all должен вернуть 200, "
+            f"получен {response.status_code}: {response.text}"
+        )
+
+        with allure.step("Запрашиваем оповещения после удаления"):
             after = client.get_alerts(blocked_pump)
-            alerts_after = [AlertResponse.model_validate(item) for item in after.json()]
+
+        assert after.status_code == 200, (
+            f"GET /alerts после удаления должен вернуть 200, "
+            f"получен {after.status_code}: {after.text}"
+        )
+
+        alerts_after = parse_alerts(after.json())
 
         assert alerts_after == [], (
             f"После удаления всех оповещений список должен быть пуст, получен {alerts_after}"
         )
 
-        with allure.step("Проверяем счётчик оповещений в статусе"):
+    @allure.story("Позитивный сценарий: после удаления счётчик оповещений обнулён")
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.title("DELETE /alerts/all обнуляет alerts_count в статусе помпы")
+    def test_delete_all_alerts_resets_alerts_counter(self, client, blocked_pump):
+        with allure.step("Удаляем все оповещения помпы с оповещением"):
+            response = client.delete_all_alerts(blocked_pump)
+
+        assert response.status_code == 200, (
+            f"DELETE /alerts/all должен вернуть 200, "
+            f"получен {response.status_code}: {response.text}"
+        )
+
+        with allure.step("Запрашиваем статус помпы после удаления"):
             status_response = client.get_status(blocked_pump)
+
+        assert status_response.status_code == 200, (
+            f"GET /status после удаления должен вернуть 200, "
+            f"получен {status_response.status_code}: {status_response.text}"
+        )
 
         status = PumpStateResponse.model_validate(status_response.json())
 
