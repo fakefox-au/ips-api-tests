@@ -1,1 +1,0 @@
-{"id":"cd904161609038d5ecc1aacadefd03fa.1f24afd5c71b75e45d5425c117a2bcfc","fullName":"tests.test_block_reset.TestBlockReset#test_block_reset_with_invalid_pump_id_returns_404","name":"POST /block/reset с некорректным pump_id возвращает 404","status":"passed","testResultsByEnv":{"default":"6be19af728d7f210efa4d4feddfccb86"}}

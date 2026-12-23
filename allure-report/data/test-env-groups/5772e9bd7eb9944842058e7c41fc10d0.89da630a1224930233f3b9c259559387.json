@@ -1,1 +1,0 @@
-{"id":"5772e9bd7eb9944842058e7c41fc10d0.89da630a1224930233f3b9c259559387","fullName":"tests.test_telemetry.TestPostTelemetry#test_post_telemetry_with_invalid_payload_returns_422","name":"POST /telemetry с некорректным телом возвращает 422","status":"passed","testResultsByEnv":{"default":"baa3b19cbb9d8e25ef4d1deb0282c646"}}

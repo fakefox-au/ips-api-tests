@@ -1,1 +1,0 @@
-{"id":"af5a83e8a5e8ba017c05fc11e0da17ec.88c147a32491a1f83232679f02351c99","fullName":"tests.test_alerts.TestGetAlerts#test_get_alerts_returns_created_alert","name":"GET /alerts возвращает созданное оповещение уровня notification","status":"passed","testResultsByEnv":{"default":"44956f8a9d57dc4e0db294457219732b"}}

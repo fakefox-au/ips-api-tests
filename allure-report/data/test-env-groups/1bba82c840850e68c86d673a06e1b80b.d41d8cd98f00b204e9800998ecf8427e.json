@@ -1,1 +1,0 @@
-{"id":"1bba82c840850e68c86d673a06e1b80b.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_delete_alert.TestDeleteAlert#test_delete_alert_without_body_returns_422","name":"DELETE /alerts без тела возвращает 422","status":"passed","testResultsByEnv":{"default":"6418d67966384b43faa903fe5a5b81a9"}}

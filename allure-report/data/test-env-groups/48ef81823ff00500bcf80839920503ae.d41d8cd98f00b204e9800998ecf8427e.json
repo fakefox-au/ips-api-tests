@@ -1,1 +1,0 @@
-{"id":"48ef81823ff00500bcf80839920503ae.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_post_alerts_all.TestPostAlertsAll#test_post_alerts_all_returns_405","name":"POST /alerts/all возвращает 405 Method Not Allowed","status":"passed","testResultsByEnv":{"default":"c3c63543122882acc657e334876846e4"}}

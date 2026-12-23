@@ -1,1 +1,0 @@
-{"id":"1141ccf0366d16250cf2072c933aa6f0.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_block_reset.TestBlockReset#test_block_reset_after_glucose_normalization_returns_200","name":"POST /block/reset после нормализации глюкозы возвращает 200 OK","status":"passed","testResultsByEnv":{"default":"a173e5a9590da88722c25500ccdbb5e8"}}

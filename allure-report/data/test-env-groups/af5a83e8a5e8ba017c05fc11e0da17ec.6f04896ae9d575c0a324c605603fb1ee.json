@@ -1,1 +1,0 @@
-{"id":"af5a83e8a5e8ba017c05fc11e0da17ec.6f04896ae9d575c0a324c605603fb1ee","fullName":"tests.test_alerts.TestGetAlerts#test_get_alerts_returns_created_alert","name":"GET /alerts возвращает созданное оповещение уровня critical","status":"passed","testResultsByEnv":{"default":"84c8663cd1673ffd53af180240b9e10d"}}

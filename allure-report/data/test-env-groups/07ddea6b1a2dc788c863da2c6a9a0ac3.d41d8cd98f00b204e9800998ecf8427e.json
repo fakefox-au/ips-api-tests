@@ -1,1 +1,0 @@
-{"id":"07ddea6b1a2dc788c863da2c6a9a0ac3.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_delete_alerts_all.TestDeleteAllAlerts#test_delete_all_alerts_of_new_pump_returns_empty_list","name":"DELETE /alerts/all новой помпы возвращает пустой список","status":"passed","testResultsByEnv":{"default":"d6260824db3c73a3fa03cf2218b46c10"}}

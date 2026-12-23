@@ -1,1 +1,0 @@
-{"id":"c412c91b6a2c59afd4f0c9216cbfca75.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_block_reset.TestBlockReset#test_block_reset_while_glucose_is_low_returns_403","name":"POST /block/reset при критически низкой глюкозе возвращает 403","status":"passed","testResultsByEnv":{"default":"6f705415981ec1d557b527c1ef281aa9"}}

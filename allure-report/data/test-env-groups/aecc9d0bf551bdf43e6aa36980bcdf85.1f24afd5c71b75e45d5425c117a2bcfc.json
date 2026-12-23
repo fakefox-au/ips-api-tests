@@ -1,1 +1,0 @@
-{"id":"aecc9d0bf551bdf43e6aa36980bcdf85.1f24afd5c71b75e45d5425c117a2bcfc","fullName":"tests.test_delete_alerts_all.TestDeleteAllAlerts#test_delete_all_alerts_with_invalid_pump_id_returns_404","name":"DELETE /alerts/all с некорректным pump_id возвращает 404","status":"passed","testResultsByEnv":{"default":"cd7eb26ffade029ccdc760bc8500d78f"}}

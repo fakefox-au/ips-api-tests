@@ -1,1 +1,0 @@
-{"id":"0dc081dbb385c7b2290ff760024e0ac5.66f589939bb88f32179448c70d83b866","fullName":"tests.test_status.TestGetStatus#test_status_with_invalid_pump_id_returns_404","name":"GET /status с некорректным pump_id возвращает 404","status":"passed","testResultsByEnv":{"default":"3c8fbf375bd90c6eb769b81bc826f7df"}}

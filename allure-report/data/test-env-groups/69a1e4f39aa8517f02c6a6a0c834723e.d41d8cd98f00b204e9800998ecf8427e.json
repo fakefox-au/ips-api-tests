@@ -1,1 +1,0 @@
-{"id":"69a1e4f39aa8517f02c6a6a0c834723e.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests.test_status.TestGetStatus#test_status_of_new_pump_returns_default_state","name":"Статус новой помпы содержит значения по умолчанию","status":"passed","testResultsByEnv":{"default":"aa5ff08ad6e4f6b52d35de07b0401e48"}}
